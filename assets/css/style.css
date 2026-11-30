@@ -1384,3 +1384,20 @@ html.cd-lock { overflow: hidden; }
 html[data-theme="dark"] .cd-backdrop { background: rgba(0, 0, 0, .35); }
 html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 @media (prefers-reduced-motion: reduce) { .cd-panel, .cd-backdrop { transition: none; } }
+
+/* ==========================================================
+   HERO · painted scene (day, dimmed to night with --night-amt)
+   ========================================================== */
+.hero-paint { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url("../img/hero-day.webp") 72% bottom / cover no-repeat;
+  filter: brightness(calc(1 - var(--night-amt) * .22)) saturate(calc(1 - var(--night-amt) * .35)); }
+.hero-paint::before { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply;
+  background: linear-gradient(180deg, #1e2758 0%, #3a4a8c 55%, #6f7fb8 100%);
+  opacity: calc(var(--night-amt) * .92); }
+.hero-paint::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%;
+  background: linear-gradient(180deg, transparent, var(--bg)); }
+.hero .stars { z-index: 2; -webkit-mask: linear-gradient(180deg, #000 45%, transparent 68%); mask: linear-gradient(180deg, #000 45%, transparent 68%); }
+.hero .clouds, .hero .landscape { display: none; }
+.hero .hero-glow { opacity: .35; }
+@media (max-width: 760px) { .hero-paint { background-position: 54% bottom; } }
+.hero:not(.is-night) .hero-foot { color: rgba(6, 6, 6, .6); text-shadow: none; }
