@@ -1515,3 +1515,30 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 .ff-chat .typing { opacity: 0; translate: 0 6px; }
 .ff-chat:hover .typing { opacity: 1; translate: 0 0; }
 .ff-chat:hover .msg:not(.typing) { translate: 0 -2px; }
+
+/* ABOUT · languages card (replaces the chat card) */
+.ff-lang .ff-wk-panel { justify-content: space-between; }
+.ff-lang-hello { position: relative; margin: 0; height: 74px; overflow: hidden; }
+.ff-lang-hello .w { position: absolute; left: 0; top: 0; font-family: "DM Serif Display", serif; font-size: 56px; line-height: 74px; letter-spacing: -2px; color: #00315c; opacity: 0; translate: 0 100%; animation: ff-hello 7.5s var(--ease) infinite; }
+.ff-lang-hello .ur { font-family: "Noto Nastaliq Urdu", serif; font-size: 40px; letter-spacing: 0; line-height: 90px; top: -14px; direction: rtl; }
+.ff-lang-hello .en { animation-delay: 2.5s; }
+.ff-lang-hello .de { animation-delay: 5s; }
+@keyframes ff-hello { 0% { opacity: 0; translate: 0 100%; } 6%, 30% { opacity: 1; translate: 0 0; } 36%, 100% { opacity: 0; translate: 0 -100%; } }
+.ff-lang:hover .ff-lang-hello .w { animation-duration: 3.6s; }
+.ff-lang:hover .ff-lang-hello .en { animation-delay: 1.2s; }
+.ff-lang:hover .ff-lang-hello .de { animation-delay: 2.4s; }
+.ff-lang-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ff-lang-list li { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto 4px; column-gap: 8px; row-gap: 6px; align-items: center; }
+.ff-lang-list .code { grid-row: 1 / 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f4cd44; font-size: 11px; font-weight: 500; color: #00315c; }
+.ff-lang-list .name { font-size: 15px; line-height: 1; color: #2b2b2b; }
+.ff-lang-list .name em { font-style: normal; font-size: 12px; color: #8a8a8a; }
+.ff-lang-list .lvl { position: relative; height: 4px; border-radius: 99px; background: rgba(0, 49, 92, .1); overflow: hidden; }
+.ff-lang-list .lvl i { position: absolute; inset: 0 auto 0 0; width: calc(var(--l) * 100%); border-radius: 99px; background: #00315c; transform: scaleX(.15); transform-origin: left; transition: transform .7s var(--ease); }
+.ff-lang:hover .ff-lang-list .lvl i { transform: scaleX(1); }
+.ff-lang-list li:nth-child(2) .lvl i { transition-delay: .08s; } .ff-lang-list li:nth-child(3) .lvl i { transition-delay: .16s; }
+@media (hover: none) { .ff-lang-list .lvl i { transform: none; } }
+.ff-lang-list .lvl i { transform: none; transition: none; }
+.ff-lang:hover .ff-lang-list .lvl i { animation: ff-fill .8s var(--ease) both; }
+.ff-lang:hover .ff-lang-list li:nth-child(2) .lvl i { animation-delay: .08s; }
+.ff-lang:hover .ff-lang-list li:nth-child(3) .lvl i { animation-delay: .16s; }
+@keyframes ff-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
