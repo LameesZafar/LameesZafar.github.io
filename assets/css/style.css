@@ -1465,7 +1465,6 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 .ff-song-time { width: 100%; display: flex; justify-content: space-between; font-family: Inter, sans-serif; font-size: 10px; color: #fff; }
 .ff-song-bar { position: relative; width: 100%; height: 4px; border-radius: 99px; background: rgba(137, 137, 137, .35); overflow: hidden; }
 .ff-song-bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: #fff; border-radius: 99px; transition: width 3s linear; }
-.ff-song:hover .ff-song-bar span { width: 34%; }
 .ff-song-ctrls { display: flex; gap: 32px; margin-top: 4px; }
 .ff-song-ctrls svg { width: 30px; height: 30px; fill: #fff; }
 .ff-song-link { position: absolute; inset: 0; z-index: 7; border-radius: 32px; }
@@ -1502,3 +1501,22 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 .ff-lang:hover .ff-lang-list li:nth-child(2) .lvl i { animation-delay: .08s; }
 .ff-lang:hover .ff-lang-list li:nth-child(3) .lvl i { animation-delay: .16s; }
 @keyframes ff-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ABOUT · music card plays audio in place */
+.ff-song-yt { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; left: 0; top: 0; }
+.ff-song-player { z-index: 7; }
+.ff-song-bar { cursor: pointer; height: 4px; overflow: visible; }
+.ff-song-bar::before { content: ""; position: absolute; inset: -8px 0; }
+.ff-song-bar span { transition: none; }
+.ff-song-ctrls button { all: unset; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; transition: scale .2s var(--ease), background .2s; }
+.ff-song-ctrls button:hover { scale: 1.12; }
+.ff-song-ctrls button:focus-visible, .ff-song-bar:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ff-song-ctrls [data-toggle] { width: 40px; height: 40px; margin: -5px 0; background: rgba(255, 255, 255, .16); }
+.ff-song .i-pause { display: none; }
+.ff-song.is-playing .i-pause { display: block; }
+.ff-song.is-playing .i-play { display: none; }
+.ff-song.is-loading [data-toggle] { animation: ff-pulse 1s ease-in-out infinite; }
+@keyframes ff-pulse { 50% { background: rgba(255, 255, 255, .35); } }
+.ff-song:hover .ff-vinyl { animation: none; }
+.ff-song.is-playing .ff-vinyl { animation: ff-spin 2.4s linear infinite; }
+.ff-song.is-playing .ff-media img { transform: scale(1); }
