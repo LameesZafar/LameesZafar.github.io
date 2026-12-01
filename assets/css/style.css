@@ -1520,3 +1520,12 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 .ff-song:hover .ff-vinyl { animation: none; }
 .ff-song.is-playing .ff-vinyl { animation: ff-spin 2.4s linear infinite; }
 .ff-song.is-playing .ff-media img { transform: scale(1); }
+
+/* CASE STUDIES · lift cards off the cream background */
+body.case { --card-line: rgba(60, 40, 20, .16); --card-shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 8px 24px -10px rgba(60, 40, 20, .18), 0 24px 48px -28px rgba(60, 40, 20, .22); }
+html[data-theme="dark"] body.case { --card-line: rgba(244, 236, 221, .18); --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -12px rgba(0, 0, 0, .55); }
+body.case :is(.tldr, .stat, .pillar, .learning, .viz-card, .gap, .persona, .hmw li, .next-case, .card) {
+  border-color: var(--card-line); box-shadow: var(--card-shadow);
+}
+body.case .stat { transition: translate .35s var(--spring), box-shadow .35s var(--spring); }
+body.case .stat:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(60, 40, 20, .06), 0 16px 32px -12px rgba(60, 40, 20, .26); }
