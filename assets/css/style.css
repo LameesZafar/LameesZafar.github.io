@@ -1475,3 +1475,24 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 
 @media (max-width: 760px) { .ff-grid { gap: 28px; } }
 @media (prefers-reduced-motion: reduce) { .ff-card, .ff-card * { transition: none !important; animation: none !important; } }
+
+/* ABOUT · food card: "Chai o'clock" */
+.ff-chai .ff-wk-panel { gap: 10px; }
+.ff-chai .ff-wk-title em { font-style: italic; }
+.ff-chai-note { margin: 0; max-width: 150px; font-size: 14px; line-height: 1.35; color: #6d6d6d; }
+.ff-chai-count { position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.ff-chai-count strong { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -1.5px; color: #00315c; }
+.ff-chai-count span { font-size: 12px; line-height: 1.2; text-transform: uppercase; letter-spacing: .04em; color: #6d6d6d; }
+.ff-chai-cup { position: absolute; right: 22px; bottom: 26px; width: 120px; height: 150px; transition: rotate .45s var(--ease), translate .45s var(--ease); transform-origin: 45% 100%; }
+.ff-chai-cup .cup { position: absolute; left: 10px; bottom: 14px; width: 84px; height: 72px; border-radius: 6px 6px 38px 38px; background: #fff; border: 2.5px solid #00315c; overflow: hidden; }
+.ff-chai-cup .tea { position: absolute; left: 0; right: 0; top: 10px; bottom: 0; background: linear-gradient(180deg, #d9a066, #b9763d); border-top: 2.5px solid #00315c; }
+.ff-chai-cup .tea::before { content: ""; position: absolute; left: 14px; top: 8px; width: 22px; height: 5px; border-radius: 4px; background: rgba(255, 255, 255, .35); }
+.ff-chai-cup .handle { position: absolute; left: 88px; bottom: 40px; width: 26px; height: 30px; border: 2.5px solid #00315c; border-left: 0; border-radius: 0 16px 16px 0; }
+.ff-chai-cup .saucer { position: absolute; left: -4px; right: 14px; bottom: 6px; height: 10px; border-radius: 50%; background: #f4cd44; border: 2.5px solid #00315c; }
+.ff-chai-cup .steam { position: absolute; bottom: 92px; width: 10px; height: 34px; border: 2.5px solid rgba(0, 49, 92, .45); border-color: rgba(0, 49, 92, .45) transparent transparent rgba(0, 49, 92, .45); border-radius: 50% 0 50% 0; opacity: .6; animation: ff-steam 2.6s ease-in-out infinite; }
+.ff-chai-cup .s1 { left: 28px; }
+.ff-chai-cup .s2 { left: 48px; height: 42px; animation-delay: -.9s; }
+.ff-chai-cup .s3 { left: 68px; animation-delay: -1.7s; }
+@keyframes ff-steam { 0% { translate: 0 8px; opacity: 0; } 35% { opacity: .7; } 100% { translate: 0 -14px; opacity: 0; } }
+.ff-chai:hover .ff-chai-cup { rotate: -8deg; translate: -4px -6px; }
+.ff-chai:hover .ff-chai-cup .steam { animation-duration: 1.4s; }
