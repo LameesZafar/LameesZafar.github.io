@@ -1529,3 +1529,7 @@ body.case :is(.tldr, .stat, .pillar, .learning, .viz-card, .gap, .persona, .hmw 
 }
 body.case .stat { transition: translate .35s var(--spring), box-shadow .35s var(--spring); }
 body.case .stat:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(60, 40, 20, .06), 0 16px 32px -12px rgba(60, 40, 20, .26); }
+
+/* CASE STUDIES · persona avatars (AI-generated faces) */
+.case .p-av:has(img) { overflow: hidden; background: var(--bg-2); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--card-line, var(--line)); }
+.case .p-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
