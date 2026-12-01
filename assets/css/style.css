@@ -1401,3 +1401,6 @@ html[data-theme="dark"] .cd-status.err { color: #fdba74; }
 .hero .hero-glow { opacity: .35; }
 @media (max-width: 760px) { .hero-paint { background-position: 54% bottom; } }
 .hero:not(.is-night) .hero-foot { color: rgba(6, 6, 6, .6); text-shadow: none; }
+
+/* HERO · Gambarino headline, tighter tracking (ref: Kai Marlow −.04em) */
+.hero h1.hero-title { font-family: "Gambarino", var(--serif); font-weight: 400; letter-spacing: -.03em; line-height: 1.08; }
