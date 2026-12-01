@@ -7,13 +7,14 @@
   const $ = (s) => card.querySelector(s);
   const toggle = $('[data-toggle]'), bar = $('[data-bar]'), fill = bar.querySelector('span');
   const cur = $('[data-cur]'), left = $('[data-left]');
+  const START = 6; // skip the intro: playback starts at 0:06
   let player, ready = false, wantPlay = false, timer;
 
   const fmt = (t) => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 
   function tick() {
     if (!ready) return;
-    const d = player.getDuration() || 188, t = player.getCurrentTime() || 0;
+    const d = Math.max(1, (player.getDuration() || 188) - START), t = Math.max(0, (player.getCurrentTime() || START) - START);
     fill.style.width = (t / d * 100) + '%';
     cur.textContent = fmt(t); left.textContent = '-' + fmt(d - t);
     bar.setAttribute('aria-valuenow', Math.round(t / d * 100));
@@ -36,14 +37,14 @@
     if (player) return;
     player = new YT.Player('ff-yt', {
       width: 200, height: 200, videoId: id,
-      playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { start: START, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onReady: () => { ready = true; tick(); if (wantPlay) player.playVideo(); },
+        onReady: () => { ready = true; player.cueVideoById({ videoId: id, startSeconds: START }); tick(); if (wantPlay) player.playVideo(); },
         onStateChange: (e) => {
           const S = YT.PlayerState;
           if (e.data === S.PLAYING) setPlaying(true);
           else if (e.data === S.PAUSED || e.data === S.ENDED) { setPlaying(false); tick(); }
-          if (e.data === S.ENDED) { player.seekTo(0, true); player.pauseVideo(); tick(); }
+          if (e.data === S.ENDED) { player.seekTo(START, true); player.pauseVideo(); tick(); }
           card.classList.toggle('is-loading', e.data === S.BUFFERING);
         },
         onError: () => { card.classList.add('is-error'); window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); }
@@ -63,13 +64,13 @@
 
   toggle.addEventListener('click', (e) => { e.stopPropagation(); playing() ? pause() : play(); });
   card.addEventListener('click', (e) => { if (e.target.closest('button, [data-bar]')) return; playing() ? pause() : play(); });
-  const skip = (s) => { if (!ready) return; player.seekTo(Math.max(0, player.getCurrentTime() + s), true); tick(); };
+  const skip = (s) => { if (!ready) return; player.seekTo(Math.max(START, player.getCurrentTime() + s), true); tick(); };
   $('[data-back]').addEventListener('click', (e) => { e.stopPropagation(); skip(-10); });
   $('[data-fwd]').addEventListener('click', (e) => { e.stopPropagation(); skip(10); });
   bar.addEventListener('click', (e) => {
     e.stopPropagation(); if (!ready) return;
     const r = bar.getBoundingClientRect(), d = player.getDuration();
-    player.seekTo(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * d, true); tick();
+    player.seekTo(START + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (d - START), true); tick();
   });
   bar.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); skip(5); }
