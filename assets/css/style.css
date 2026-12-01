@@ -1533,3 +1533,5 @@ body.case .stat:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(60, 40, 20
 /* CASE STUDIES · persona avatars (AI-generated faces) */
 .case .p-av:has(img) { overflow: hidden; background: var(--bg-2); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--card-line, var(--line)); }
 .case .p-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-head > span:last-child { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.p-head b { line-height: 1.25; }
