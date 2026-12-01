@@ -1550,3 +1550,13 @@ body.case .stat:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(60, 40, 20
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 26%; z-index: 3; pointer-events: none;
   background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 35%, transparent) 40%, color-mix(in srgb, var(--bg) 80%, transparent) 72%, var(--bg) 100%); }
 .hero .hero-noise { -webkit-mask: linear-gradient(180deg, #000 70%, transparent 98%); mask: linear-gradient(180deg, #000 70%, transparent 98%); }
+
+/* Testimonials: static row while there are only a few */
+.marquee.is-static { -webkit-mask-image: none; mask-image: none; padding-inline: 20px; }
+.marquee.is-static .marquee-track { animation: none; width: auto; max-width: 920px; margin: 0 auto; flex-wrap: wrap; justify-content: center; gap: 32px; }
+.marquee.is-static .review { width: min(420px, 100%); margin: 0; }
+.reviews-src { position: relative; z-index: 4; text-align: center; margin: -20px 0 40px; font-size: 13px; }
+.reviews-src a { color: rgba(42, 21, 32, .7); text-decoration: underline; text-underline-offset: 3px; }
+.reviews-src a:hover { color: #2a1520; }
+html[data-theme="dark"] .reviews-src a { color: rgba(244, 236, 221, .7); }
+html[data-theme="dark"] .reviews-src a:hover { color: #f4ecdd; }

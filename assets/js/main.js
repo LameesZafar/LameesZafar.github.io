@@ -101,7 +101,7 @@
   }
 
   /* Reviews marquee: duplicate cards so the loop is seamless */
-  document.querySelectorAll('.marquee-track').forEach(track => {
+  document.querySelectorAll('.marquee:not(.is-static) .marquee-track').forEach(track => {
     [...track.children].forEach(card => {
       const clone = card.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
