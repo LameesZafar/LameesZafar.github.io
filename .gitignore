@@ -1,6 +1,4 @@
 .DS_Store
-# Old résumé shows a phone number; add the updated one when it's ready
-assets/Lamees-Zafar-Resume.pdf
 # Local Claude settings (launch.json is kept)
 .claude/*
 !.claude/launch.json
