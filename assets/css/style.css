@@ -1560,3 +1560,5 @@ body.case .stat:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(60, 40, 20
 .reviews-src a:hover { color: #2a1520; }
 html[data-theme="dark"] .reviews-src a { color: rgba(244, 236, 221, .7); }
 html[data-theme="dark"] .reviews-src a:hover { color: #f4ecdd; }
+.review img.avatar { object-fit: cover; background: var(--bg-2, #eee); }
+.review .co[src*="gaia-health"] { padding: 2px; }
